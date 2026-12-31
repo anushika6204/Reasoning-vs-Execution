@@ -1,0 +1,20 @@
+TASK 1: {'item': 'laptop', 'discount': 10, 'tax': 18}
+Reasoned plan (no tools called): [('get_price', 'laptop'), ('apply_discount', '$prev', 10), ('add_tax', '$prev', 18)]
+{'agent': 'reasoning-only', 'answer': 844.6, 'correct': False, 'tool_calls': 0, 'seconds': 1.43e-05, 'tool_cost': 0.0}
+{'agent': 'reason+execute', 'answer': 849.6, 'correct': True, 'tool_calls': 3, 'seconds': 3.52e-05, 'tool_cost': 0.03}
+Expected answer: 849.60
+
+TASK 2: {'item': 'mouse', 'discount': 5, 'tax': 8}
+Reasoned plan (no tools called): [('get_price', 'mouse'), ('apply_discount', '$prev', 5), ('add_tax', '$prev', 8)]
+{'agent': 'reasoning-only', 'answer': 13.47, 'correct': False, 'tool_calls': 0, 'seconds': 1.42e-05, 'tool_cost': 0.0}
+{'agent': 'reason+execute', 'answer': 20.52, 'correct': True, 'tool_calls': 3, 'seconds': 3.54e-05, 'tool_cost': 0.03}
+Expected answer: 20.52
+
+TASK 3: {'item': 'monitor', 'discount': 15, 'tax': 12}
+Reasoned plan (no tools called): [('get_price', 'monitor'), ('apply_discount', '$prev', 15), ('add_tax', '$prev', 12)]
+{'agent': 'reasoning-only', 'answer': 223.48, 'correct': False, 'tool_calls': 0, 'seconds': 1.66e-05, 'tool_cost': 0.0}
+{'agent': 'reason+execute', 'answer': 238.0, 'correct': True, 'tool_calls': 3, 'seconds': 3.47e-05, 'tool_cost': 0.03}
+Expected answer: 238.00
+
+Stretch verifier: True
+Safety note: no eval() or exec() is used; plans are dispatched only through the fixed tool registry.

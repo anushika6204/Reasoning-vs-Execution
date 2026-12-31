@@ -1,0 +1,7 @@
+# Written walkthrough
+
+The project compares two agents on the same deterministic pricing tasks. The reasoning phase validates the task and creates an ordered list of tool calls: retrieve the item price, apply a discount, and add tax. The plan uses `$prev` to refer to the preceding result. The planner never invokes a tool. The executor then validates the plan, resolves `$prev`, runs each named function from a fixed registry, and records the number of calls. A ten-step cap prevents unbounded execution.
+
+The reasoning-only baseline uses approximate catalog estimates and does not call tools. On the laptop task it estimates a different total from the executed answer, demonstrating why a plausible internal estimate is not sufficient for exact pricing. The execution agent obtains the deterministic price and applies the requested transformations in sequence. The run compares both agents on three tasks and saves answer, correctness, tool calls, timing, and illustrative tool cost in JSON evidence.
+
+One failure case is an unknown tool name. The executor rejects it with a clear `ValueError` rather than silently skipping the step. Invalid percentages, unknown products, premature `$prev` references, and plans over the step limit are also rejected by tests. The implementation avoids evaluating arbitrary plan text: it dispatches only through the allow-listed tool registry. The tests are repeatable because all tools are local pure functions. The stretch verifier recomputes the expected amount and accepts a difference of at most one cent.
